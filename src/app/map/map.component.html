@@ -1,0 +1,18 @@
+<div class="map-container">
+  <div class="search-box">
+    <div class="search-input-group">
+      <label for="lat">Latitud</label>
+      <input id="lat" type="number" [(ngModel)]="searchLat" placeholder="Latitud">
+    </div>
+    <div class="search-input-group">
+      <label for="lng">Longitud</label>
+      <input id="lng" type="number" [(ngModel)]="searchLng" placeholder="Longitud">
+    </div>
+    <button (click)="goToCoordinates()" class="search-btn">
+      <span class="btn-icon">🔍</span> Ir
+    </button>
+  </div>
+  <div class="map-frame">
+    <div id="map"></div>
+  </div>
+</div>
