@@ -37,10 +37,19 @@
         </button>
       </div>
     </div>
-    <!-- Visual feedback for upload status -->
-    <div *ngIf="statusMessage" class="status-banner" [class.error]="isErrorStatus">
-      <span class="status-icon">{{ isErrorStatus ? '❌' : '✅' }}</span>
-      <span class="status-text">{{ statusMessage }}</span>
+    <!-- Premium Toast Notifications -->
+    <div *ngIf="statusMessage" class="toast-container" [class.error]="isErrorStatus">
+      <div class="toast-card">
+        <div class="toast-icon">
+          <span class="pulse-icon" *ngIf="!isErrorStatus">✨</span>
+          <span class="error-icon" *ngIf="isErrorStatus">⚠️</span>
+        </div>
+        <div class="toast-content">
+          <span class="toast-title">{{ isErrorStatus ? '¡Vaya! Algo salió mal' : '¡Excelente!' }}</span>
+          <span class="toast-text">{{ statusMessage }}</span>
+        </div>
+        <div class="toast-progress" [class.error]="isErrorStatus"></div>
+      </div>
     </div>
   </div>
   <div class="map-frame">
