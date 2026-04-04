@@ -53,23 +53,41 @@
   margin-left: 2px;
 }
 
-.search-input-group input {
-  padding: 10px 14px;
+.dms-inputs {
+  display: flex;
+  gap: 4px;
+}
+
+.dms-inputs input {
+  padding: 8px 10px;
   border: 2px solid transparent;
   background: #f1f3f5;
-  border-radius: 10px;
-  font-size: 14px;
-  width: 120px;
+  border-radius: 8px;
+  font-size: 13px;
+  width: 50px;
   outline: none;
   transition: all 0.2s;
   color: #2c3e50;
+  text-align: center;
 }
 
-.search-input-group input:focus {
+.dms-inputs select {
+  padding: 8px 4px;
+  border: 2px solid transparent;
+  background: #e9ecef;
+  border-radius: 8px;
+  font-weight: 600;
+  outline: none;
+  cursor: pointer;
+  color: #2c3e50;
+}
+
+.dms-inputs input:focus {
   background: #fff;
   border-color: #3498db;
-  box-shadow: 0 0 0 4px rgba(52, 152, 219, 0.15);
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
 }
+
 
 .search-btn {
   background: linear-gradient(135deg, #3498db, #2980b9);
@@ -83,7 +101,8 @@
   align-items: center;
   gap: 8px;
   transition: all 0.2s;
-  height: 41px; /* Matches input height + padding */
+  height: 41px;
+  /* Matches input height + padding */
 }
 
 .search-btn:hover {
@@ -94,6 +113,74 @@
 
 .search-btn:active {
   transform: translateY(0);
+}
+
+.btn-group {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+.upload-container {
+  position: relative;
+}
+
+.upload-btn {
+  background: linear-gradient(135deg, #1abc9c, #16a085);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  height: 41px;
+  white-space: nowrap;
+  box-shadow: 0 4px 15px rgba(22, 160, 133, 0.2);
+}
+
+.upload-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(22, 160, 133, 0.35);
+  filter: brightness(1.05);
+}
+
+.upload-btn:active {
+  transform: translateY(0);
+}
+
+.upload-btn.loading {
+  opacity: 0.8;
+  cursor: wait;
+  background: #95a5a6;
+  box-shadow: none;
+  transform: none;
+}
+
+.upload-btn .btn-icon {
+  font-size: 1.1rem;
+}
+
+@keyframes pulse-upload {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.05);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+.upload-btn.loading .btn-icon {
+  display: inline-block;
+  animation: pulse-upload 1s infinite ease-in-out;
 }
 
 /* Leaflet Image Layer */
@@ -115,4 +202,97 @@
 
 ::ng-deep .leaflet-popup-content {
   margin: 0;
+}
+
+/* Marcador para la última subida */
+::ng-deep .last-upload-marker {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+::ng-deep .last-upload-marker .pin {
+  width: 12px;
+  height: 12px;
+  background-color: #e74c3c;
+  border: 2px solid white;
+  border-radius: 50%;
+  z-index: 2;
+  box-shadow: 0 0 8px rgba(231, 76, 60, 0.6);
+}
+
+::ng-deep .last-upload-marker .pulse {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background-color: #e74c3c;
+  border-radius: 50%;
+  z-index: 1;
+  animation: marker-pulse 2s infinite ease-out;
+}
+
+@keyframes marker-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+::ng-deep .custom-div-icon {
+  background: none !important;
+  border: none !important;
+}
+
+/* Status Notification Banner */
+.status-banner {
+  position: absolute;
+  top: calc(100% + 15px);
+  right: 0;
+  min-width: 280px;
+  max-width: 400px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  padding: 12px 18px;
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 1001;
+  border-left: 5px solid #2ecc71;
+  animation: slide-in-top 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  pointer-events: auto;
+}
+
+.status-banner.error {
+  border-left: 5px solid #e74c3c;
+  background: rgba(255, 245, 245, 0.98);
+}
+
+.status-icon {
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.status-text {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #2c3e50;
+  line-height: 1.4;
+}
+
+@keyframes slide-in-top {
+  0% {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }

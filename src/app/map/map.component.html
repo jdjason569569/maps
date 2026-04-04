@@ -1,16 +1,47 @@
 <div class="map-container">
   <div class="search-box">
-    <div class="search-input-group">
-      <label for="lat">Latitud</label>
-      <input id="lat" type="number" [(ngModel)]="searchLat" placeholder="Latitud">
+    <div class="search-input-group dms-group">
+      <label>Latitud (GMS)</label>
+      <div class="dms-inputs">
+        <input type="number" [(ngModel)]="latDeg" placeholder="°">
+        <input type="number" [(ngModel)]="latMin" placeholder="'">
+        <input type="number" [(ngModel)]="latSec" placeholder="''">
+        <select [(ngModel)]="latDir">
+          <option value="N">N</option>
+          <option value="S">S</option>
+        </select>
+      </div>
     </div>
-    <div class="search-input-group">
-      <label for="lng">Longitud</label>
-      <input id="lng" type="number" [(ngModel)]="searchLng" placeholder="Longitud">
+    <div class="search-input-group dms-group">
+      <label>Longitud (GMS)</label>
+      <div class="dms-inputs">
+        <input type="number" [(ngModel)]="lngDeg" placeholder="°">
+        <input type="number" [(ngModel)]="lngMin" placeholder="'">
+        <input type="number" [(ngModel)]="lngSec" placeholder="''">
+        <select [(ngModel)]="lngDir">
+          <option value="E">E</option>
+          <option value="W">W</option>
+        </select>
+      </div>
     </div>
-    <button (click)="goToCoordinates()" class="search-btn">
-      <span class="btn-icon">🔍</span> Ir
-    </button>
+    <div class="btn-group">
+      <button (click)="goToCoordinates()" class="search-btn">
+        <span class="btn-icon">🔍</span> Ir
+      </button>
+      <div class="upload-container">
+        <input #folderInput type="file" (change)="onFolderSelected($event)" webkitdirectory directory multiple
+          style="display: none;">
+        <button (click)="folderInput.click()" class="upload-btn" [class.loading]="uploading">
+          <span class="btn-icon">{{ uploading ? '⏳' : '🚀' }}</span>
+          <span>{{ uploading ? 'Subiendo...' : 'Subir Carpeta' }}</span>
+        </button>
+      </div>
+    </div>
+    <!-- Visual feedback for upload status -->
+    <div *ngIf="statusMessage" class="status-banner" [class.error]="isErrorStatus">
+      <span class="status-icon">{{ isErrorStatus ? '❌' : '✅' }}</span>
+      <span class="status-text">{{ statusMessage }}</span>
+    </div>
   </div>
   <div class="map-frame">
     <div id="map"></div>
